@@ -1,0 +1,916 @@
+/* ==========================================================
+   ANNOUNCEMENTS PAGE - Professional Design System
+   ========================================================== */
+
+/* ==========================================================
+   CSS Variables for Dark/Light Mode
+   ========================================================== */
+:root {
+    /* Light Mode */
+    --ann-bg: #f5f7fa;
+    --ann-surface: #ffffff;
+    --ann-text: #2d3748;
+    --ann-text-muted: #718096;
+    --ann-border: #e2e8f0;
+    --ann-primary: #1e3c72;
+    --ann-primary-light: #2a5298;
+    --ann-success: #38a169;
+    --ann-danger: #e53e3e;
+    --ann-warning: #dd6b20;
+    --ann-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --ann-shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.1);
+    --ann-card-bg: #ffffff;
+    --ann-input-bg: #f7fafc;
+    --ann-hover-bg: #edf2f7;
+}
+
+.dark-mode {
+    --ann-bg: #0f1419;
+    --ann-surface: #1a1f2e;
+    --ann-text: #e2e8f0;
+    --ann-text-muted: #a0aec0;
+    --ann-border: #2d3748;
+    --ann-primary: #4a90d9;
+    --ann-primary-light: #63b3ed;
+    --ann-success: #48bb78;
+    --ann-danger: #fc8181;
+    --ann-warning: #f6ad55;
+    --ann-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --ann-shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.4);
+    --ann-card-bg: #242d3d;
+    --ann-input-bg: #1a1f2e;
+    --ann-hover-bg: #2d3748;
+}
+
+/* ==========================================================
+   Base Styles
+   ========================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--ann-bg);
+    color: var(--ann-text);
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================================
+   Navbar Styles (matching messages.php)
+   ========================================================== */
+.navbar {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 0 24px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.navbar .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.navbar .nav-left i {
+    font-size: 22px;
+}
+
+.nav-brand {
+    display: inline;
+}
+
+.navbar .nav-toggle {
+    display: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.navbar .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.navbar .nav-right a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.navbar .nav-right a:hover,
+.navbar .nav-right a.active {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+.navbar .nav-right a.logout-btn {
+    background: rgba(231, 76, 60, 0.9);
+    margin-left: 8px;
+}
+
+.navbar .nav-right a.logout-btn:hover {
+    background: #e74c3c;
+}
+
+.theme-toggle-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    margin: 0 4px;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* Mobile menu */
+@media (max-width: 768px) {
+    .navbar .nav-toggle {
+        display: block;
+    }
+
+    .navbar .nav-right {
+        display: none;
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        flex-direction: column;
+        padding: 12px;
+        gap: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .navbar .nav-right.show {
+        display: flex;
+    }
+
+    .navbar .nav-right a,
+    .navbar .nav-right .theme-toggle-btn {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 12px 16px;
+    }
+    
+    /* Always show brand name on mobile */
+    .nav-brand {
+        display: inline !important;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================================
+   Success/Error Banners
+   ========================================================== */
+.success-banner,
+.error-banner {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideDown 0.3s ease;
+    max-width: 90%;
+}
+
+.success-banner {
+    background: linear-gradient(135deg, #38a169, #48bb78);
+    color: white;
+    box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+}
+
+.error-banner {
+    background: linear-gradient(135deg, #e53e3e, #fc8181);
+    color: white;
+    box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ==========================================================
+   Main Content Wrapper
+   ========================================================== */
+.announcements-wrapper {
+    padding: 24px;
+    margin-top: 58px;
+    min-height: calc(100vh - 58px);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================================
+   Page Header
+   ========================================================== */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.welcome-text {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ann-text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.welcome-text i {
+    color: var(--ann-primary);
+}
+
+.page-subtitle {
+    font-size: 14px;
+    color: var(--ann-text-muted);
+    margin-top: 6px;
+    margin-left: 34px;
+}
+
+/* ==========================================================
+   Stats Row
+   ========================================================== */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--ann-card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--ann-shadow);
+    transition: all 0.3s ease;
+    border: 1px solid var(--ann-border);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ann-shadow-hover);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+}
+
+.stat-icon-primary {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.stat-icon-success {
+    background: linear-gradient(135deg, #38a169, #48bb78);
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ann-text);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--ann-text-muted);
+    font-weight: 500;
+}
+
+/* ==========================================================
+   Section Card (Form Card)
+   ========================================================== */
+.section-card {
+    background: var(--ann-card-bg);
+    border-radius: 14px;
+    box-shadow: var(--ann-shadow);
+    border: 1px solid var(--ann-border);
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--ann-border);
+}
+
+.card-title {
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+/* ==========================================================
+   Form Styles
+   ========================================================== */
+.ann-form {
+    padding: 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ann-text);
+    margin-bottom: 8px;
+}
+
+.form-group label i {
+    color: var(--ann-primary);
+    width: 16px;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--ann-border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--ann-input-bg);
+    color: var(--ann-text);
+    transition: all 0.2s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--ann-primary);
+    box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--ann-text-muted);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(30, 60, 114, 0.4);
+}
+
+.btn-secondary {
+    background: var(--ann-hover-bg);
+    color: var(--ann-text);
+    border: 2px solid var(--ann-border);
+}
+
+.btn-secondary:hover {
+    background: var(--ann-border);
+}
+
+/* ==========================================================
+   Section Divider
+   ========================================================== */
+.section-divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--ann-border), transparent);
+    margin: 28px 0;
+}
+
+/* ==========================================================
+   Announcements Section
+   ========================================================== */
+.announcements-section {
+    background: var(--ann-card-bg);
+    border-radius: 14px;
+    box-shadow: var(--ann-shadow);
+    border: 1px solid var(--ann-border);
+    overflow: hidden;
+}
+
+.section-header {
+    background: var(--ann-hover-bg);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ann-border);
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ann-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.section-title i {
+    color: var(--ann-primary);
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-primary {
+    background: var(--ann-primary);
+    color: white;
+}
+
+/* ==========================================================
+   Empty State
+   ========================================================== */
+.empty-state-card {
+    padding: 60px 24px;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--ann-hover-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.empty-icon i {
+    font-size: 32px;
+    color: var(--ann-text-muted);
+}
+
+.empty-state-card h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ann-text);
+    margin-bottom: 8px;
+}
+
+.empty-state-card p {
+    font-size: 14px;
+    color: var(--ann-text-muted);
+}
+
+/* ==========================================================
+   Announcements List
+   ========================================================== */
+.announcements-list {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.announcement-card {
+    background: var(--ann-surface);
+    border: 1px solid var(--ann-border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.announcement-card:hover {
+    box-shadow: var(--ann-shadow-hover);
+    transform: translateY(-1px);
+}
+
+.announcement-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.announcement-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.lecturer-badge,
+.date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.lecturer-badge {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+.date-badge {
+    background: var(--ann-hover-bg);
+    color: var(--ann-text-muted);
+}
+
+.announcement-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.edit-btn {
+    background: var(--ann-primary);
+    color: white;
+}
+
+.edit-btn:hover {
+    background: var(--ann-primary-light);
+}
+
+.delete-btn {
+    background: var(--ann-danger);
+    color: white;
+}
+
+.delete-btn:hover {
+    opacity: 0.85;
+}
+
+.announcement-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ann-text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+}
+
+.announcement-title i {
+    color: var(--ann-warning);
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.announcement-content {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ann-text);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-weight: 500;
+    padding: 16px;
+    background: var(--ann-hover-bg);
+    border-radius: 10px;
+    border-left: 4px solid var(--ann-primary);
+}
+
+/* ==========================================================
+   Responsive Design
+   ========================================================== */
+@media (max-width: 768px) {
+    .announcements-wrapper {
+        padding: 16px;
+    }
+
+    .welcome-text {
+        font-size: 22px;
+    }
+
+    .page-subtitle {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .card-header,
+    .section-header {
+        padding: 14px 16px;
+    }
+
+    .ann-form {
+        padding: 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .announcements-list {
+        padding: 12px;
+    }
+
+    .announcement-card {
+        padding: 16px;
+    }
+
+    .announcement-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .announcement-title {
+        font-size: 16px;
+    }
+
+    .success-banner,
+    .error-banner {
+        left: 16px;
+        right: 16px;
+        transform: none;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 16px;
+    }
+
+    .navbar .nav-left {
+        font-size: 13px;
+    }
+
+    .navbar .nav-left i {
+        font-size: 20px;
+    }
+
+    .announcements-wrapper {
+        padding: 12px;
+    }
+
+    .welcome-text {
+        font-size: 20px;
+    }
+
+    .announcement-meta {
+        gap: 8px;
+    }
+
+    .lecturer-badge,
+    .date-badge {
+        font-size: 11px;
+        padding: 5px 10px;
+    }
+}
+
+/* ==========================================================
+   Delete Confirmation Modal
+   ========================================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.show {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-card {
+    background: var(--ann-card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 420px;
+    width: 100%;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header-delete {
+    background: linear-gradient(135deg, #e53e3e, #fc8181);
+    color: white;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal-header-delete i {
+    font-size: 24px;
+}
+
+.modal-header-delete h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-body-delete {
+    padding: 24px;
+    text-align: center;
+}
+
+.modal-body-delete p {
+    color: var(--ann-text-muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.delete-item-title {
+    color: var(--ann-text) !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    background: var(--ann-hover-bg);
+    padding: 12px 16px;
+    border-radius: 8px;
+}
+
+.modal-actions-delete {
+    padding: 16px 24px 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.modal-actions-delete .btn {
+    flex: 1;
+    justify-content: center;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    color: white;
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #c53030, #9b2c2c);
+}
+
+/* Dark mode modal adjustments */
+.dark-mode .modal-card {
+    background: var(--ann-card-bg);
+    border: 1px solid var(--ann-border);
+}
+
+.dark-mode .delete-item-title {
+    background: var(--ann-input-bg);
+}

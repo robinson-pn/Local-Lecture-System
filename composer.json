@@ -1,0 +1,11 @@
+{
+    "name": "code/lecture_system",
+    "autoload": {
+        "psr-4": {
+            "Code\\LectureSystem\\": "src/"
+        }
+    },
+    "require": {
+        "phpmailer/phpmailer": "^7.0"
+    }
+}
